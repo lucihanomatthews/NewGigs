@@ -426,7 +426,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-screen h-screen m-0 p-0 overflow-hidden bg-slate-100 flex flex-col">
+    <div className="relative w-screen h-[100dvh] h-screen m-0 p-0 overflow-hidden bg-slate-100 flex flex-col">
       <style>{`
         @keyframes pulse-ring {
           0% {
@@ -454,7 +454,7 @@ export default function App() {
       {/* Top Search Bar */}
       <div
         ref={searchContainerRef}
-        className="absolute top-4 left-1/2 -translate-x-1/2 z-[1000] w-[calc(100%-2rem)] max-w-md sm:max-w-lg"
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-[1000] w-[calc(100%-2rem)] max-w-md sm:max-w-lg"
       >
         <form onSubmit={handleSearchSubmit} className="relative">
           <div className="flex items-center w-full bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-slate-200/90 pl-4 pr-2 py-2 transition-all focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
@@ -527,8 +527,11 @@ export default function App() {
         )}
       </div>
 
-      {/* Floating Map Action Bubbles (Generously positioned above bottom menu bar) */}
-      <div className="absolute bottom-24 sm:bottom-28 right-4 sm:right-6 z-[900] flex flex-col items-center gap-2.5">
+      {/* Floating Map Action Bubbles (Fixed with guaranteed clearance above bottom menu bar) */}
+      <div
+        className="fixed right-4 sm:right-6 z-[950] flex flex-col items-center gap-2.5"
+        style={{ bottom: 'calc(76px + env(safe-area-inset-bottom, 0px) + 20px)' }}
+      >
         {/* Satellite Toggle Bubble */}
         <button
           onClick={toggleMapLayer}
@@ -580,7 +583,10 @@ export default function App() {
 
       {/* Selected Location Pill (Positioned cleanly above bottom menu bar) */}
       {selectedPlaceName && (
-        <div className="absolute bottom-24 sm:bottom-28 left-4 sm:left-6 z-[900] max-w-[calc(100%-140px)] bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2">
+        <div
+          className="fixed left-4 sm:left-6 z-[950] max-w-[calc(100%-140px)] bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2"
+          style={{ bottom: 'calc(76px + env(safe-area-inset-bottom, 0px) + 20px)' }}
+        >
           <MapPin className="w-4 h-4 text-red-500 shrink-0" />
           <span className="text-xs sm:text-sm font-medium truncate text-slate-900">{selectedPlaceName}</span>
           <button
@@ -596,7 +602,10 @@ export default function App() {
 
       {/* Error notification banner if location is denied or unavailable */}
       {errorMsg && (
-        <div className="absolute bottom-28 sm:bottom-32 left-1/2 -translate-x-1/2 z-[900] max-w-md w-[90%] bg-white/95 backdrop-blur-sm border border-red-200 text-slate-800 px-4 py-3 rounded-xl shadow-lg flex items-start gap-3">
+        <div
+          className="fixed left-1/2 -translate-x-1/2 z-[950] max-w-md w-[90%] bg-white/95 backdrop-blur-sm border border-red-200 text-slate-800 px-4 py-3 rounded-xl shadow-lg flex items-start gap-3"
+          style={{ bottom: 'calc(76px + env(safe-area-inset-bottom, 0px) + 24px)' }}
+        >
           <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
           <div className="flex-1 text-sm leading-tight">
             <p className="font-medium text-slate-900 mb-0.5">Location Access</p>
@@ -841,7 +850,8 @@ export default function App() {
       {/* Bottom Menu Bar */}
       <nav
         aria-label="Bottom Navigation"
-        className="fixed bottom-0 left-0 right-0 z-[1000] bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 sm:px-6 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+        className="fixed bottom-0 left-0 right-0 z-[1000] bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 sm:px-6 pt-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+        style={{ paddingBottom: 'max(8px, env(safe-area-inset-bottom, 8px))' }}
       >
         <div className="grid grid-cols-5 max-w-lg mx-auto items-center">
           {/* 1. Seekers */}
