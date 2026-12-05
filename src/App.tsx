@@ -527,8 +527,8 @@ export default function App() {
         )}
       </div>
 
-      {/* Floating Map Action Bubbles (Positioned above bottom menu bar) */}
-      <div className="absolute bottom-22 right-4 sm:right-6 z-[900] flex flex-col items-center gap-2.5">
+      {/* Floating Map Action Bubbles (Generously positioned above bottom menu bar) */}
+      <div className="absolute bottom-24 sm:bottom-28 right-4 sm:right-6 z-[900] flex flex-col items-center gap-2.5">
         {/* Satellite Toggle Bubble */}
         <button
           onClick={toggleMapLayer}
@@ -578,9 +578,9 @@ export default function App() {
         </button>
       </div>
 
-      {/* Selected Location Pill (Positioned above bottom menu bar) */}
+      {/* Selected Location Pill (Positioned cleanly above bottom menu bar) */}
       {selectedPlaceName && (
-        <div className="absolute bottom-22 left-4 sm:left-6 z-[900] max-w-[calc(100%-140px)] bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2">
+        <div className="absolute bottom-24 sm:bottom-28 left-4 sm:left-6 z-[900] max-w-[calc(100%-140px)] bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2">
           <MapPin className="w-4 h-4 text-red-500 shrink-0" />
           <span className="text-xs sm:text-sm font-medium truncate text-slate-900">{selectedPlaceName}</span>
           <button
@@ -596,7 +596,7 @@ export default function App() {
 
       {/* Error notification banner if location is denied or unavailable */}
       {errorMsg && (
-        <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-[900] max-w-md w-[90%] bg-white/95 backdrop-blur-sm border border-red-200 text-slate-800 px-4 py-3 rounded-xl shadow-lg flex items-start gap-3">
+        <div className="absolute bottom-28 sm:bottom-32 left-1/2 -translate-x-1/2 z-[900] max-w-md w-[90%] bg-white/95 backdrop-blur-sm border border-red-200 text-slate-800 px-4 py-3 rounded-xl shadow-lg flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
           <div className="flex-1 text-sm leading-tight">
             <p className="font-medium text-slate-900 mb-0.5">Location Access</p>
