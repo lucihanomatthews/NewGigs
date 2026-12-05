@@ -1,0 +1,6 @@
+{
+  "name": "User Location Map",
+  "description": "Full-screen OpenStreetMap template displaying current user location with zero API costs.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
